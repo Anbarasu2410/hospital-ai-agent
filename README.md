@@ -1,4 +1,4 @@
-# AI Hospital Appointment Booking Agent (POC)
+# AI Hospital Appointment Booking Agent
 
 A conversational hospital appointment booking system built with **Next.js (App Router)**, **Node.js + Express**, **Groq tool calling**, and **Google Sheets** (via a Google Apps Script web app gateway).
 
@@ -76,25 +76,24 @@ Open **`http://localhost:3000`** in your browser.
 
 ---
 
-## 5-Minute Manager Demo Script
+## End-to-End Usage Walkthrough
 
 1. **Open AI Chat (`http://localhost:3000`)**
    - Click the **"Book an appointment"** quick action (or type: *"Find a cardiologist in Madurai"*).
-   - Point out the live `DoctorCard` for **Dr. Arvind Kumar** (`DOC-101`, Cardiology, Madurai, 14 yrs exp).
+   - View the live `DoctorCard` results (for example, **Dr. Arvind Kumar**, `DOC-101`, Cardiology, Madurai, 14 yrs exp).
 2. **Check Live Slots**
-   - Click **"Check available slots"** on the doctor card (or ask: *"Check slots for Dr. Arvind Kumar tomorrow"*).
-   - Show the clickable `SlotSelector` time chips pulled live from `Schedules` minus `BOOKED` rows in `Appointments`.
+   - Click **"Check available slots"** on a doctor card (or ask: *"Check slots for Dr. Arvind Kumar tomorrow"*).
+   - Select any open time chip in `SlotSelector`, calculated live from `Schedules` minus `BOOKED` rows in `Appointments`.
 3. **Register & Confirm Booking**
-   - Click a time chip (e.g., `10:00`).
-   - When asked, provide patient name & phone (e.g., *"Anitha Raman, 9876543211"*).
-   - Point out the **Booking Summary** safety gate—the AI does **not** book until you reply **`yes`**.
-   - Reply **`yes`** → receive the `AppointmentCard` with generated ID (e.g., `APT-1003`, status `BOOKED`).
-4. **Verify in Google Sheet & Admin Dashboard**
-   - Open your **`Hospital_AI_Database`** Google Sheet → **`Appointments`** tab and show the newly appended `APT-XXXX` row (and **`Patients`** tab row).
-   - Navigate to **`http://localhost:3000/admin`**, sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD`, and show the updated dashboard metrics and row in the **Appointments** table.
-5. **View & Cancel**
-   - Return to Chat (or **`/my-appointments`**), ask *"Show my appointments for 9876543211"*, then click **"Cancel appointment"** and confirm with **`yes`**.
-   - Refresh the Google Sheet **`Appointments`** tab to show the row status updated to **`CANCELLED`** (row preserved, never deleted) and the slot reopened.
+   - Click a time chip (e.g., `10:00`) and provide patient name and phone number when prompted (e.g., *"Anitha Raman, 9876543211"*).
+   - Review the **Booking Summary** presented by the assistant and reply **`yes`** to confirm.
+   - Receive the confirmed `AppointmentCard` with generated ID (e.g., `APT-1001`, status `BOOKED`).
+4. **Verify in Google Sheets & Admin Dashboard**
+   - Open your **`Hospital_AI_Database`** Google Sheet → **`Appointments`** tab (and **`Patients`** tab) to see the newly saved row.
+   - Open **`http://localhost:3000/admin`**, sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD`, and review the updated overview metrics and **Appointments** table.
+5. **View & Cancel Appointments**
+   - Ask *"Show my appointments for 9876543211"* in chat (or visit **`/my-appointments`**), click **"Cancel appointment"**, and confirm with **`yes`**.
+   - The appointment status updates to **`CANCELLED`** (row preserved) and the time slot becomes available again.
 
 ---
 
